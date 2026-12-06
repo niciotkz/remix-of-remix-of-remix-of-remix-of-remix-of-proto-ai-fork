@@ -1,0 +1,298 @@
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
+import {
+  ArrowLeft,
+  ArrowRight,
+  Bot,
+  MessageSquare,
+  Server,
+  ChevronLeft,
+  ChevronRight,
+  Compass,
+  Expand,
+  Layers,
+  Rocket,
+  Sparkles,
+  Code2,
+  BrainCircuit,
+  ShieldCheck,
+  Megaphone,
+  FlaskConical,
+} from "lucide-react";
+import { useCallback, useEffect, useRef, type ReactNode } from "react";
+
+import { Button } from "@/components/ui/button";
+import studentArt from "@/assets/presentation-students-robot.asset.json";
+import engineeringArt from "@/assets/presentation-engineering-robot.asset.json";
+import { twoCoursesDeck, type TwoCoursesDeck } from "@/content/two-courses-deck";
+import { useI18n } from "@/lib/i18n";
+import { cn } from "@/lib/utils";
+
+export const Route = createFileRoute("/presentation")({
+  staticData: { chrome: "bare" },
+  validateSearch: (search: Record<string, unknown>) => {
+    const n = Number(search["slide"]);
+    return { slide: Number.isFinite(n) && n >= 1 ? Math.floor(n) : 1 };
+  },
+  head: ({ match }) => {
+    const d = twoCoursesDeck[match.context.locale];
+    const pageTitle = `Proto AI — ${d.cover.title}`;
+    return {
+      meta: [
+        { title: pageTitle },
+        { name: "description", content: d.cover.lead },
+        { property: "og:title", content: pageTitle },
+        { property: "og:description", content: d.cover.lead },
+        { property: "og:type", content: "website" },
+        { name: "twitter:card", content: "summary" },
+      ],
+    };
+  },
+  component: Presentation,
+});
+
+// All slide dimensions use the existing 16:9 container coordinate system.
+const kicker = "presentation-kicker";
+const title = "presentation-title";
+const lead = "presentation-lead";
+
+function Frame({ children, k }: { children: ReactNode; k: string }) {
+  return <div className="presentation-frame"><div className="presentation-slide-brand" aria-hidden="true">PROTO<span>AI</span></div><p className={kicker}>{k}</p>{children}</div>;
+}
+
+function Topics({ data, stage }: { data: TwoCoursesDeck["topics1"]; stage: string }) {
+  const icons = [Code2, BrainCircuit, ShieldCheck, Megaphone, FlaskConical, Rocket];
+  return <Frame k={data.kicker}>
+    <div className="presentation-curriculum-heading">
+      <h2 className="presentation-curriculum-title">{data.title}</h2>
+      <span className="presentation-curriculum-stage" aria-hidden="true">{stage}</span>
+    </div>
+    <div className="presentation-curriculum-grid">
+      {data.groups.map((group, i) => {
+        const Icon = icons[i] ?? Code2;
+        return <section key={group.title} className="presentation-curriculum-card">
+          <div className="presentation-curriculum-card-top">
+            <Icon aria-hidden="true" />
+            <span className="presentation-curriculum-number">0{i + 1}</span>
+          </div>
+          <h3 className="presentation-curriculum-card-title">{group.title}</h3>
+          <ul className="presentation-curriculum-items">{group.items.map(item => <li key={item}>{item}</li>)}</ul>
+        </section>;
+      })}
+    </div>
+  </Frame>;
+}
+
+function slides(d: TwoCoursesDeck): ReactNode[] {
+  const icons = [Sparkles, Compass, Layers];
+  return [
+    <Frame key="cover" k={d.cover.kicker}>
+      <img className="presentation-cover-image" src={studentArt.url} alt="" />
+      <div className="presentation-cover">
+        <div className="presentation-cover-copy">
+          <p className="presentation-cover-brand">Proto AI</p>
+          <h1 className="presentation-title presentation-title-cover">{d.cover.title}</h1>
+          <p className={lead}>{d.cover.lead}</p>
+          <div className="presentation-cover-stages">
+            <span><Bot />{d.cover.stage1}</span>
+            <span><Rocket />{d.cover.stage2}</span>
+          </div>
+        </div>
+      </div>
+    </Frame>,
+
+    <Frame key="why" k={d.why.kicker}>
+      <h2 className={title}>{d.why.title}</h2>
+      <div className="presentation-bottom grid grid-cols-3 gap-[1.8cqw]">
+        {d.why.items.map((item, i) => {
+          const Icon = icons[i] ?? Sparkles;
+          return <div key={item.title} className="presentation-panel presentation-reason">
+            <div className="flex items-center justify-between"><span className="presentation-number">0{i + 1}</span><Icon className="size-[2.8cqw] text-deck-accent" /></div>
+            <h3 className="presentation-card-title mt-[4cqw]">{item.title}</h3>
+            <p className="presentation-body mt-[1.2cqw]">{item.text}</p>
+          </div>;
+        })}
+      </div>
+    </Frame>,
+
+    <Frame key="s1" k={d.stage1.kicker}>
+      <div className="presentation-merged-stage">
+        <div className="flex flex-col">
+          <h2 className="presentation-merged-title">{d.stage1.title}</h2>
+          <p className="presentation-merged-copy mt-[1cqw]">{d.stage1.lead}</p>
+          <div className="flex flex-wrap gap-[0.7cqw] pt-[1.2cqw]">
+            {d.stage1.facts.map(f => <span key={f} className="presentation-pill">{f}</span>)}
+          </div>
+        </div>
+      </div>
+      <div className="presentation-merged-topics presentation-combined-topics">
+        <div className="presentation-combined-curriculum">
+          <h3 className="presentation-merged-subtitle">{d.skills.title}</h3>
+          <div className="presentation-curriculum-grid presentation-combined-grid">
+            {d.skills.groups.map((group, i) => {
+              const Icon = [MessageSquare, Compass, Bot, ShieldCheck, Server, Rocket][i] ?? Layers;
+              return <section key={group.title} className="presentation-curriculum-card">
+                <div className="presentation-curriculum-card-top">
+                  <Icon aria-hidden="true" />
+                  <span className="presentation-curriculum-number">0{i + 1}</span>
+                </div>
+                <h4 className="presentation-curriculum-card-title">{group.title}</h4>
+                <ul className="presentation-curriculum-items">{group.items.map(item => <li key={item}>{item}</li>)}</ul>
+              </section>;
+            })}
+          </div>
+        </div>
+        <div className="presentation-topic-art">
+          <img src={engineeringArt.url} alt="" />
+          <span className="presentation-art-stage">I</span>
+        </div>
+      </div>
+      <ol className="presentation-combined-outcomes">
+        {d.stage1.points.map((point, i) => <li key={point}>
+          <span className="presentation-merged-action-number">0{i + 1}</span>
+          <span>{point}</span>
+        </li>)}
+      </ol>
+    </Frame>,
+
+    <Frame key="s2" k={d.stage2.kicker}>
+      <h2 className={cn(title, "max-w-[85cqw]")}>{d.stage2.title}</h2>
+      <p className={cn(lead, "mt-[1.4cqw] max-w-[74cqw]")}>{d.stage2.lead}</p>
+      <div className="presentation-bottom grid grid-cols-3 gap-[1.8cqw]">
+        {d.stage2.years.map((y, i) => <div key={y.year} className="presentation-panel presentation-year">
+          <div className="flex items-center justify-between"><span className="presentation-year-number">0{i + 1}</span>{i === 2 && <Rocket className="size-[3cqw] text-deck-accent" />}</div>
+          <p className="presentation-card-title mt-[1.5cqw]">{y.year}</p>
+          <p className="presentation-body mt-[1cqw]">{y.text}</p>
+          <p className="presentation-year-focus">{y.focus}</p>
+        </div>)}
+      </div>
+    </Frame>,
+
+    <Topics key="topics2" data={d.topics2} stage="II" />,
+
+    <Frame key="path" k={d.path.kicker}>
+      <h2 className={title}>{d.path.title}</h2>
+      <div className="presentation-bottom grid grid-cols-4 gap-[1.6cqw]">
+        {d.path.steps.map((s, i) => <div key={s.label} className={cn("presentation-path-step", i === 3 && "presentation-path-final")}>
+          <div className="flex items-center justify-between"><span className="presentation-number">0{i + 1}</span>{i < 3 ? <ArrowRight className="size-[2cqw]" /> : <Rocket className="size-[2.8cqw]" />}</div>
+          <p className="presentation-card-title mt-[6cqw]">{s.label}</p>
+          <p className="presentation-body mt-[1cqw]">{s.text}</p>
+        </div>)}
+      </div>
+    </Frame>,
+
+    <Frame key="end" k={d.end.kicker}>
+      <img className="presentation-end-image" src={studentArt.url} alt="" />
+      <div className="presentation-end">
+        <div className="presentation-end-symbol" aria-hidden="true"><Rocket className="size-[6cqw]" /></div>
+        <h2 className="presentation-title presentation-title-cover max-w-[74cqw]">{d.end.title}</h2>
+        <p className={cn(lead, "mt-[1.7cqw] max-w-[62cqw]")}>{d.end.lead}</p>
+        <div className="mt-[3cqw] flex gap-[1.2cqw]">
+          <Button asChild className="press presentation-cta"><Link to="/course">{d.end.primary}<ArrowRight className="size-[1.8cqw]" /></Link></Button>
+          <Button asChild variant="outline" className="press presentation-cta presentation-cta-secondary"><Link to="/syllabus">{d.end.secondary}</Link></Button>
+        </div>
+      </div>
+    </Frame>,
+  ];
+}
+
+function Presentation() {
+  const { locale } = useI18n();
+  const d = twoCoursesDeck[locale];
+  const list = slides(d);
+  const total = list.length;
+  const { slide } = Route.useSearch();
+  const index = Math.min(Math.max(slide, 1), total) - 1;
+  const navigate = useNavigate({ from: "/presentation" });
+  const stage = useRef<HTMLDivElement>(null);
+  const touch = useRef<number | null>(null);
+
+  const go = useCallback(
+    (next: number) => {
+      const n = Math.min(Math.max(next, 0), total - 1);
+      void navigate({ search: { slide: n + 1 }, replace: true });
+    },
+    [navigate, total],
+  );
+
+  useEffect(() => {
+    const heading = stage.current?.querySelector("h1, h2")?.textContent;
+    document.title = `${index + 1}/${total} — ${heading ?? "Proto AI"}`;
+  }, [index, total, locale]);
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (["ArrowRight", "PageDown", " "].includes(e.key)) { e.preventDefault(); go(index + 1); }
+      if (["ArrowLeft", "PageUp"].includes(e.key)) { e.preventDefault(); go(index - 1); }
+      if (e.key === "Home") go(0);
+      if (e.key === "End") go(total - 1);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [go, index, total]);
+
+  const fullscreen = () => {
+    if (document.fullscreenElement) void document.exitFullscreen();
+    else void stage.current?.requestFullscreen();
+  };
+
+  const btn = "press presentation-nav-button";
+
+  return (
+    <div className="presentation-viewer flex min-h-dvh flex-col">
+      <header className="mx-auto flex w-full max-w-[110rem] items-center justify-between px-4 py-4 sm:px-8">
+        <Link to="/" className="press inline-flex items-center gap-2 text-sm font-semibold text-deck-muted hover:text-deck-accent">
+          <ArrowLeft size={16} /> {d.ui.back}
+        </Link>
+        <span className="presentation-toolbar-brand">Proto AI <span> / </span> Engineering</span>
+        <Button variant="ghost" type="button" title={d.ui.fullscreen} aria-label={d.ui.fullscreen} onClick={fullscreen} className="press inline-flex items-center gap-2 text-sm font-semibold text-deck-muted hover:text-deck-accent">
+          <Expand size={16} /> <span className="hidden sm:inline">{d.ui.fullscreen}</span>
+        </Button>
+      </header>
+
+      <main className="flex flex-1 items-center justify-center px-3 sm:px-8">
+        <div
+          ref={stage}
+          className="grid w-full max-w-[min(110rem,calc((100dvh-10rem)*16/9))] place-items-center [&:fullscreen]:max-w-none [&:fullscreen]:bg-deck-bg"
+          onTouchStart={(e) => { touch.current = e.touches[0]?.clientX ?? null; }}
+          onTouchEnd={(e) => {
+            const start = touch.current;
+            const end = e.changedTouches[0]?.clientX;
+            if (start == null || end == null) return;
+            if (end - start < -40) go(index + 1);
+            if (end - start > 40) go(index - 1);
+          }}
+        >
+          <div className="presentation-canvas @container relative aspect-video w-full max-w-[calc(100dvh*16/9)] overflow-hidden">
+            <div key={index} className="presentation-slide h-full">{list[index]}</div>
+            <div className="presentation-slide-footer"><span>Proto AI / Proto AI Engineering</span><span className="presentation-page">
+              {index + 1} {d.ui.of} {total}
+            </span></div>
+          </div>
+        </div>
+      </main>
+
+      <footer className="flex items-center justify-center gap-4 py-5">
+        <Button variant="ghost" size="icon" type="button" title={d.ui.prev} aria-label={d.ui.prev} className={btn} disabled={index === 0} onClick={() => go(index - 1)}>
+          <ChevronLeft size={20} />
+        </Button>
+        <div className="presentation-dots">
+          {list.map((_, i) => (
+            <Button
+              variant="ghost"
+              size="icon"
+              key={i}
+              type="button"
+              aria-label={`${i + 1}`}
+              onClick={() => go(i)}
+              aria-current={i === index ? "step" : undefined}
+              className={cn("presentation-dot press", i === index && "presentation-dot-active")}
+            />
+          ))}
+        </div>
+        <Button variant="ghost" size="icon" type="button" title={d.ui.next} aria-label={d.ui.next} className={btn} disabled={index === total - 1} onClick={() => go(index + 1)}>
+          <ChevronRight size={20} />
+        </Button>
+      </footer>
+    </div>
+  );
+}

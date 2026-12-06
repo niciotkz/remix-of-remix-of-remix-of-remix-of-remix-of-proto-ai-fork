@@ -19,7 +19,6 @@ import {
   FlaskConical,
   Trophy,
   Check,
-  Globe2,
   Users,
   CalendarDays,
   GraduationCap,
@@ -194,14 +193,6 @@ function slides(d: TwoCoursesDeck): ReactNode[] {
           </div>
           <div className="presentation-path-visual" aria-hidden="true">
             <img className="presentation-path-robot" src={engineeringArt.url} alt="" />
-            <div className="presentation-path-product">
-              <div className="presentation-path-product-top"><i /><i /><i /><Globe2 /></div>
-              <div className="presentation-path-product-main">
-                <span className="presentation-path-product-bot"><Bot /></span>
-                <div><b /><b /><b /></div>
-                <span className="presentation-path-product-check"><Check /></span>
-              </div>
-            </div>
           </div>
         </div>
         <div className="presentation-path-track">

@@ -21,6 +21,8 @@ import {
   Check,
   Globe2,
   Users,
+  CalendarDays,
+  GraduationCap,
 } from "lucide-react";
 import { useCallback, useEffect, useRef, type ReactNode } from "react";
 
@@ -95,7 +97,7 @@ function Topics({ data, stage }: { data: TwoCoursesDeck["topics1"]; stage: strin
 }
 
 function slides(d: TwoCoursesDeck): ReactNode[] {
-  const icons = [Sparkles, Compass, Layers];
+  const icons = [GraduationCap, CalendarDays, Users];
   return [
     <Frame key="cover" k={d.cover.kicker}>
       <img className="presentation-cover-image" src={studentArt.url} alt="" />

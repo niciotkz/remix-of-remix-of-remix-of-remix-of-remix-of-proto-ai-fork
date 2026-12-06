@@ -40,16 +40,24 @@ describe("Landing page copy", () => {
     years.forEach((year, i) => expect(digits(year.year)).toContain(String(i + 1)));
   });
 
-  it("keeps the conscious-choice wording of slide 2 in Russian", () => {
-    const item = twoCoursesDeck.ru.why.items[1];
-    expect(item?.title).toBe("Осознанный выбор");
-    expect(item?.text).toBe("Студент видит, что ему интересно, и приходит на второй этап через отбор со своим прототипом.");
+  it("records the completed 36-hour training in semester 1 on slide 2", () => {
+    expect(twoCoursesDeck.ru.why.items[0]).toEqual({ title: "1-й семестр", text: "Прошли обучение — 36 часов." });
   });
 
-  it.each(locales)("%s: the conscious-choice card on slide 2 names selection", (locale) => {
-    const d = twoCoursesDeck[locale];
-    const item = d.why.items[1];
-    expect(item?.text.toLowerCase()).toContain(d.selection.kicker.toLowerCase());
-    if (locale !== "ru") expect(item?.text).not.toBe(twoCoursesDeck.ru.why.items[1]?.text);
+  it("schedules the course from semester 2 on slide 2", () => {
+    expect(twoCoursesDeck.ru.why.items[1]).toEqual({ title: "Со 2-го семестра", text: "Внедряем курс в расписание." });
+  });
+
+  it("covers first-year students and a faculty workshop on slide 2", () => {
+    expect(twoCoursesDeck.ru.why.items[2]).toEqual({ title: "Охват", text: "Студенты 1-го курса и воркшоп для ППС." });
+  });
+
+  it.each(locales)("%s: slide 2 keeps the rollout numbers in translation", (locale) => {
+    const items = twoCoursesDeck[locale].why.items;
+    expect(items).toHaveLength(3);
+    expect(digits(items[0]?.text ?? "")).toContain("36");
+    expect(digits(items[1]?.title ?? "")).toContain("2");
+    expect(digits(items[2]?.text ?? "")).toContain("1");
+    if (locale !== "ru") expect(items.map(item => item.text)).not.toEqual(twoCoursesDeck.ru.why.items.map(item => item.text));
   });
 });

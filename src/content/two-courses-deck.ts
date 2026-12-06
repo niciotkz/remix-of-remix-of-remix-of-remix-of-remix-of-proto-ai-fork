@@ -28,12 +28,12 @@ const ru: TwoCoursesDeck = {
     stage2: "Этап II · 3 года до продакшена",
   },
   why: {
-    kicker: "Зачем два этапа",
-    title: "Сначала навык, потом глубина",
+    kicker: "План внедрения",
+    title: "От обучения — к расписанию",
     items: [
-      { title: "Быстрый старт", text: "На первом этапе прототип собирает ИИ-агент: программировать заранее не нужно." },
-      { title: "Осознанный выбор", text: "Студент видит, что ему интересно, и приходит на второй этап через отбор со своим прототипом." },
-      { title: "Глубина", text: "Второй этап даёт инженерную базу, чтобы прототип стал настоящим продуктом." },
+      { title: "1-й семестр", text: "Прошли обучение — 36 часов." },
+      { title: "Со 2-го семестра", text: "Внедряем курс в расписание." },
+      { title: "Охват", text: "Студенты 1-го курса и воркшоп для ППС." },
     ],
   },
   stage1: {
@@ -177,12 +177,12 @@ const kk: TwoCoursesDeck = {
     stage2: "II кезең · продакшенге дейін 3 жыл",
   },
   why: {
-    kicker: "Неге екі кезең",
-    title: "Алдымен дағды, кейін тереңдік",
+    kicker: "Енгізу жоспары",
+    title: "Оқытудан — сабақ кестесіне",
     items: [
-      { title: "Жылдам бастау", text: "Бірінші кезеңде прототипті ЖИ-агент жинайды: алдын ала бағдарламалау қажет емес." },
-      { title: "Саналы таңдау", text: "Студент өзіне не қызық екенін көріп, екінші кезеңге іріктеу арқылы өз прототипімен келеді." },
-      { title: "Тереңдік", text: "Екінші кезең прототип нағыз өнімге айналуы үшін инженерлік негіз береді." },
+      { title: "1-семестр", text: "36 сағаттық оқытудан өттік." },
+      { title: "2-семестрден бастап", text: "Курсты сабақ кестесіне енгіземіз." },
+      { title: "Қамту", text: "1-курс студенттері және ПОҚ арналған воркшоп." },
     ],
   },
   stage1: {
@@ -326,12 +326,12 @@ const en: TwoCoursesDeck = {
     stage2: "Stage II · 3 years to production",
   },
   why: {
-    kicker: "Why two stages",
-    title: "Skill first, depth second",
+    kicker: "Rollout plan",
+    title: "From training to the timetable",
     items: [
-      { title: "Fast start", text: "In stage I an AI agent builds the prototype: no programming needed beforehand." },
-      { title: "An informed choice", text: "Students see what interests them and come to stage II through selection with their own prototype." },
-      { title: "Depth", text: "Stage II gives the engineering base that turns a prototype into a real product." },
+      { title: "Semester 1", text: "Completed 36 hours of training." },
+      { title: "From semester 2", text: "We will add the course to the timetable." },
+      { title: "Reach", text: "1st-year students and a faculty workshop." },
     ],
   },
   stage1: {
@@ -475,12 +475,12 @@ const uz: TwoCoursesDeck = {
     stage2: "II bosqich · ishlab chiqarishgacha 3 yil",
   },
   why: {
-    kicker: "Nega ikki bosqich",
-    title: "Avval koʻnikma, keyin chuqurlik",
+    kicker: "Joriy etish rejasi",
+    title: "Oʻqitishdan — dars jadvaliga",
     items: [
-      { title: "Tez start", text: "Birinchi bosqichda prototipni SI-agent yigʻadi: oldindan dasturlash shart emas." },
-      { title: "Ongli tanlov", text: "Talaba nima qiziqligini koʻradi va ikkinchi bosqichga saralash orqali oʻz prototipi bilan keladi." },
-      { title: "Chuqurlik", text: "Ikkinchi bosqich prototip haqiqiy mahsulotga aylanishi uchun muhandislik asosini beradi." },
+      { title: "1-semestr", text: "36 soatlik oʻqitishdan oʻtdik." },
+      { title: "2-semestrdan", text: "Kursni dars jadvaliga joriy etamiz." },
+      { title: "Qamrov", text: "1-kurs talabalari va oʻqituvchilar uchun mahorat darsi." },
     ],
   },
   stage1: {
@@ -624,12 +624,12 @@ const ky: TwoCoursesDeck = {
     stage2: "II баскыч · продакшенге чейин 3 жыл",
   },
   why: {
-    kicker: "Эмне үчүн эки баскыч",
-    title: "Адегенде көндүм, андан соң тереңдик",
+    kicker: "Ишке ашыруу планы",
+    title: "Окутуудан — сабак кестесине",
     items: [
-      { title: "Тез баштоо", text: "Биринчи баскычта прототипти ЖИ-агент чогултат: алдын ала программалоо керек эмес." },
-      { title: "Аң-сезимдүү тандоо", text: "Студент эмне кызык экенин көрүп, экинчи баскычка тандоо аркылуу өз прототиби менен келет." },
-      { title: "Тереңдик", text: "Экинчи баскыч прототип чыныгы продуктка айланышы үчүн инженердик негиз берет." },
+      { title: "1-семестр", text: "36 сааттык окутуудан өттүк." },
+      { title: "2-семестрден баштап", text: "Курсту сабак кестесине киргизебиз." },
+      { title: "Камтуу", text: "1-курстун студенттери жана окутуучулар үчүн воркшоп." },
     ],
   },
   stage1: {

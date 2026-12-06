@@ -17,12 +17,24 @@ import {
   ShieldCheck,
   Megaphone,
   FlaskConical,
+  Trophy,
+  Check,
+  Globe2,
+  Users,
 } from "lucide-react";
 import { useCallback, useEffect, useRef, type ReactNode } from "react";
 
 import { Button } from "@/components/ui/button";
 import studentArt from "@/assets/presentation-students-robot.asset.json";
 import engineeringArt from "@/assets/presentation-engineering-robot.asset.json";
+import openAiLogo from "@/assets/logo-openai.svg.asset.json";
+import anthropicLogo from "@/assets/logo-anthropic.svg.asset.json";
+import pythonLogo from "@/assets/logo-python.svg.asset.json";
+import githubLogo from "@/assets/logo-github.svg.asset.json";
+import fastApiLogo from "@/assets/logo-fastapi.svg.asset.json";
+import postgresLogo from "@/assets/logo-postgresql.svg.asset.json";
+import dockerLogo from "@/assets/logo-docker.svg.asset.json";
+import cloudflareLogo from "@/assets/logo-cloudflare.svg.asset.json";
 import { twoCoursesDeck, type TwoCoursesDeck } from "@/content/two-courses-deck";
 import { useI18n } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
@@ -170,13 +182,52 @@ function slides(d: TwoCoursesDeck): ReactNode[] {
     <Topics key="topics2" data={d.topics2} stage="II" />,
 
     <Frame key="path" k={d.path.kicker}>
-      <h2 className={title}>{d.path.title}</h2>
-      <div className="presentation-bottom grid grid-cols-4 gap-[1.6cqw]">
-        {d.path.steps.map((s, i) => <div key={s.label} className={cn("presentation-path-step", i === 3 && "presentation-path-final")}>
-          <div className="flex items-center justify-between"><span className="presentation-number">0{i + 1}</span>{i < 3 ? <ArrowRight className="size-[2cqw]" /> : <Rocket className="size-[2.8cqw]" />}</div>
-          <p className="presentation-card-title mt-[6cqw]">{s.label}</p>
-          <p className="presentation-body mt-[1cqw]">{s.text}</p>
-        </div>)}
+      <div className="presentation-path-journey">
+        <div className="presentation-path-hero">
+          <div className="presentation-path-heading">
+            <h2 className={cn(title, "presentation-path-title")}>{d.path.title}</h2>
+            <div className="presentation-path-signature" aria-hidden="true">
+              <span>PROTO AI</span><ArrowRight /><span>PROTO AI ENGINEERING</span>
+            </div>
+          </div>
+          <div className="presentation-path-visual" aria-hidden="true">
+            <img className="presentation-path-robot" src={engineeringArt.url} alt="" />
+            <div className="presentation-path-product">
+              <div className="presentation-path-product-top"><i /><i /><i /><Globe2 /></div>
+              <div className="presentation-path-product-main">
+                <span className="presentation-path-product-bot"><Bot /></span>
+                <div><b /><b /><b /></div>
+                <span className="presentation-path-product-check"><Check /></span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div className="presentation-path-track">
+          {d.path.steps.map((s, i) => {
+            const StepIcon = [Sparkles, Trophy, Code2, Rocket][i] ?? Layers;
+            const tools = [
+              [{ src: openAiLogo.url, name: "Codex" }, { src: anthropicLogo.url, name: "Claude Code" }],
+              [],
+              [
+                { src: pythonLogo.url, name: "Python" },
+                { src: fastApiLogo.url, name: "FastAPI" },
+                { src: postgresLogo.url, name: "PostgreSQL" },
+                { src: dockerLogo.url, name: "Docker" },
+              ],
+              [{ src: cloudflareLogo.url, name: "Cloudflare" }, { src: githubLogo.url, name: "GitHub" }],
+            ][i] ?? [];
+            return <article key={s.label} className={cn("presentation-path-card", i === 1 && "presentation-path-selection", i === 3 && "presentation-path-final")}>
+              <div className="presentation-path-card-head"><span>0{i + 1}</span><StepIcon /></div>
+              <div className="presentation-path-card-copy">
+                <h3>{s.label}</h3>
+                <p>{s.text}</p>
+              </div>
+              {i === 1 ? <div className="presentation-path-selection-seal"><span><Trophy /></span><p><Check />{d.selection.steps[2]}</p></div> : <div className={cn("presentation-path-tools", i === 2 && "presentation-path-tools-engineering")}>
+                {tools.map(tool => <span className="presentation-path-tool" key={tool.name}><img src={tool.src} alt="" /><span>{tool.name}</span></span>)}
+              </div>}
+            </article>;
+          })}
+        </div>
       </div>
     </Frame>,
 

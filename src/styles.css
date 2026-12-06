@@ -1022,16 +1022,305 @@
   letter-spacing: 0;
   color: var(--deck-accent);
 }
-.presentation-path-step {
-  padding: 2cqw 0;
-  border-top: 0.25cqw solid var(--deck-line);
+.presentation-path-journey {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  flex-direction: column;
+}
+.presentation-path-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 28cqw;
+  align-items: center;
+  gap: 2cqw;
+  min-height: 14.5cqw;
+}
+.presentation-path-heading {
+  position: relative;
+  z-index: 1;
+}
+.presentation-path-title {
+  max-width: 59cqw;
+  font-size: 3.75cqw;
+}
+.presentation-path-signature {
+  display: flex;
+  align-items: center;
+  gap: 0.8cqw;
+  margin-top: 1.25cqw;
+  color: var(--deck-muted);
+  font-family: var(--font-mono);
+  font-size: 0.9cqw;
+  font-weight: 600;
+}
+.presentation-path-signature span:first-child,
+.presentation-path-signature svg {
   color: var(--deck-accent);
 }
-.presentation-path-step .presentation-card-title {
+.presentation-path-signature svg {
+  width: 1.2cqw;
+  height: 1.2cqw;
+}
+.presentation-path-visual {
+  position: relative;
+  align-self: stretch;
+  min-height: 13.5cqw;
+}
+.presentation-path-robot {
+  position: absolute;
+  right: -0.5cqw;
+  bottom: -1.1cqw;
+  width: 17cqw;
+  height: 15.5cqw;
+  object-fit: contain;
+  object-position: right bottom;
+}
+.presentation-path-product {
+  position: absolute;
+  z-index: 1;
+  left: 0;
+  bottom: 0.5cqw;
+  width: 17.5cqw;
+  overflow: hidden;
+  border: 1px solid var(--deck-line);
+  border-radius: 0.7cqw;
+  background: var(--deck-card);
+  box-shadow: 0 1.2cqw 2.4cqw color-mix(in oklab, var(--deck-ink) 12%, transparent);
+}
+.presentation-path-product-top {
+  display: flex;
+  align-items: center;
+  gap: 0.35cqw;
+  height: 2.1cqw;
+  padding: 0 0.75cqw;
+  border-bottom: 1px solid var(--deck-line);
+  background: var(--presentation-soft);
+}
+.presentation-path-product-top i {
+  width: 0.4cqw;
+  height: 0.4cqw;
+  border-radius: 50%;
+  background: var(--deck-line);
+}
+.presentation-path-product-top svg {
+  width: 0.9cqw;
+  height: 0.9cqw;
+  margin-left: auto;
+  color: var(--deck-accent);
+}
+.presentation-path-product-main {
+  display: grid;
+  grid-template-columns: 3cqw 1fr 1.7cqw;
+  align-items: center;
+  gap: 0.8cqw;
+  padding: 1.2cqw;
+}
+.presentation-path-product-bot {
+  display: grid;
+  width: 3cqw;
+  height: 3cqw;
+  place-items: center;
+  border-radius: 0.65cqw;
+  background: color-mix(in oklab, var(--deck-accent) 10%, var(--deck-card));
+  color: var(--deck-accent);
+}
+.presentation-path-product-bot svg {
+  width: 1.8cqw;
+  height: 1.8cqw;
+}
+.presentation-path-product-main > div {
+  display: grid;
+  gap: 0.45cqw;
+}
+.presentation-path-product-main b {
+  display: block;
+  width: 100%;
+  height: 0.35cqw;
+  border-radius: 1cqw;
+  background: var(--deck-line);
+}
+.presentation-path-product-main b:nth-child(2) {
+  width: 78%;
+  background: var(--deck-accent);
+  opacity: 0.5;
+}
+.presentation-path-product-main b:nth-child(3) {
+  width: 52%;
+}
+.presentation-path-product-check {
+  display: grid;
+  width: 1.7cqw;
+  height: 1.7cqw;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--presentation-mint);
+  color: var(--presentation-mint-ink);
+}
+.presentation-path-product-check svg {
+  width: 1cqw;
+  height: 1cqw;
+  stroke-width: 3;
+}
+.presentation-path-track {
+  display: grid;
+  grid-template-columns: 1fr 0.9fr 1.35fr 1.1fr;
+  gap: 1.2cqw;
+  margin-top: auto;
+  padding-top: 1.4cqw;
+}
+.presentation-path-card {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  min-height: 22cqw;
+  flex-direction: column;
+  padding: 1.5cqw;
+  border: 1px solid var(--deck-line);
+  border-radius: 0.85cqw;
+  background: var(--deck-card);
+}
+.presentation-path-card:not(:last-child)::after {
+  content: "→";
+  position: absolute;
+  z-index: 3;
+  top: 1.25cqw;
+  right: -1.85cqw;
+  display: grid;
+  width: 2.5cqw;
+  height: 2.5cqw;
+  place-items: center;
+  border: 1px solid var(--deck-line);
+  border-radius: 50%;
+  background: var(--deck-card);
+  color: var(--deck-accent);
+  font-size: 1.35cqw;
+  line-height: 1;
+}
+.presentation-path-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 1cqw;
+  border-bottom: 1px solid var(--deck-line);
+  color: var(--deck-accent);
+}
+.presentation-path-card-head > span {
+  font-family: var(--font-mono);
+  font-size: 0.95cqw;
+  font-weight: 700;
+}
+.presentation-path-card-head svg {
+  width: 1.65cqw;
+  height: 1.65cqw;
+}
+.presentation-path-card-copy {
+  padding-top: 1.25cqw;
+}
+.presentation-path-card-copy h3 {
+  font-family: var(--font-display);
+  font-size: 1.8cqw;
+  font-weight: 750;
+  line-height: 1.15;
+}
+.presentation-path-card-copy p {
+  min-height: 3.2cqw;
+  margin-top: 0.55cqw;
+  color: var(--deck-muted);
+  font-size: 1.15cqw;
+  line-height: 1.35;
+}
+.presentation-path-tools {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.55cqw;
+  margin-top: auto;
+  padding-top: 1.2cqw;
+}
+.presentation-path-tool {
+  display: flex;
+  min-width: 0;
+  min-height: 4.1cqw;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45cqw;
+  padding: 0.6cqw 0.35cqw;
+  border: 1px solid var(--deck-line);
+  border-radius: 0.55cqw;
+  background: var(--presentation-soft);
   color: var(--deck-ink);
+  font-size: 0.77cqw;
+  font-weight: 650;
+  line-height: 1.1;
+  text-align: center;
+  white-space: nowrap;
+}
+.presentation-path-tool img {
+  width: 1.75cqw;
+  height: 1.75cqw;
+  object-fit: contain;
+}
+.presentation-path-tools-engineering .presentation-path-tool {
+  min-height: 3.55cqw;
+  flex-direction: row;
+  justify-content: flex-start;
+  gap: 0.5cqw;
+  padding: 0.45cqw 0.55cqw;
+  text-align: left;
+}
+.presentation-path-tools-engineering .presentation-path-tool img {
+  width: 1.45cqw;
+  height: 1.45cqw;
+  flex-shrink: 0;
+}
+.presentation-path-selection {
+  background: var(--presentation-mint);
+}
+.presentation-path-selection-seal {
+  display: flex;
+  align-items: center;
+  gap: 0.75cqw;
+  margin-top: auto;
+  padding-top: 1.2cqw;
+}
+.presentation-path-selection-seal > span {
+  display: grid;
+  width: 3.4cqw;
+  height: 3.4cqw;
+  flex-shrink: 0;
+  place-items: center;
+  border: 1px solid color-mix(in oklab, var(--presentation-mint-ink) 25%, transparent);
+  border-radius: 50%;
+  color: var(--presentation-mint-ink);
+}
+.presentation-path-selection-seal > span svg {
+  width: 1.6cqw;
+  height: 1.6cqw;
+}
+.presentation-path-selection-seal p {
+  display: flex;
+  align-items: center;
+  gap: 0.35cqw;
+  color: var(--presentation-mint-ink);
+  font-size: 0.83cqw;
+  font-weight: 700;
+  line-height: 1.2;
+}
+.presentation-path-selection-seal p svg {
+  width: 0.9cqw;
+  height: 0.9cqw;
+  flex-shrink: 0;
 }
 .presentation-path-final {
-  border-top-color: var(--deck-accent);
+  border-color: color-mix(in oklab, var(--deck-accent) 45%, var(--deck-line));
+  background: color-mix(in oklab, var(--deck-accent) 8%, var(--deck-card));
+}
+.presentation-path-final .presentation-path-card-head {
+  border-bottom-color: color-mix(in oklab, var(--deck-accent) 25%, var(--deck-line));
+}
+.presentation-path-final .presentation-path-tool {
+  border-color: color-mix(in oklab, var(--deck-accent) 22%, var(--deck-line));
+  background: var(--deck-card);
 }
 .presentation-end {
   display: flex;
